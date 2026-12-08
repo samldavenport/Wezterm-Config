@@ -46,7 +46,7 @@ config.background                = {
     -- LAYER 1 (Bottom): The solid base color to block the desktop bleed
     {
         source           = {
-            Color = '#1D2021', -- Put your preferred background hex color here
+            Color = '#212121', -- Put your preferred background hex color here
         },
         width            = '100%',
         height           = '100%',
@@ -58,20 +58,25 @@ config.background                = {
     },
 
     -- Random image over the solid color
-    {
-        source = {
-            File = images[math.random(#images)],
-        },
-        opacity = 0.1
-    }
+    -- {
+    --     source = {
+    --         File = images[math.random(#images)],
+    --     },
+    --     opacity = 0.1
+    -- }
 }
 
 --colors
-config.color_scheme              = "Gruvbox Material (Gogh)"
-config.colors                    = {
+-- Load the scheme so individual palette entries can be overridden
+local scheme                     = wezterm.color.get_builtin_schemes()["Gruvbox Material (Gogh)"]
 
-    cursor_bg = "#b8bb26",
-}
+-- Bright black (ANSI 8) is what PowerShell's "DarkGray" maps to, which PSReadLine
+-- uses for -parameters. The scheme's value is nearly the background color, so lighten it.
+scheme.brights[1]                = "#928374"
+scheme.cursor_bg                 = "#b8bb26"
+
+config.color_schemes             = { ["Gruvbox Material Custom"] = scheme }
+config.color_scheme              = "Gruvbox Material Custom"
 
 
 -- and finally, return the configuration to wezterm
