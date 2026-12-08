@@ -1,0 +1,9 @@
+[submodule "SLD.Core"]
+	path = SLD.Core
+	url = https://github.com/samldavenport/SLD.Core
+[submodule "SLD.Strings"]
+	path = SLD.Strings
+	url = https://github.com/samldavenport/SLD.Strings
+[submodule "SLD.Math"]
+	path = SLD.Math
+	url = https://github.com/samldavenport/SLD.Math
