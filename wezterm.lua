@@ -42,42 +42,12 @@ end
 
 config.window_background_opacity = 1.0
 
-config.background                = {
-    -- LAYER 1 (Bottom): The solid base color to block the desktop bleed
-    {
-        source           = {
-            Color = '#212121', -- Put your preferred background hex color here
-        },
-        width            = '100%',
-        height           = '100%',
-        opacity          = 1.0, 
-        horizontal_align = "Center",
-        vertical_align   = "Middle",
-        repeat_x         = "NoRepeat",
-        repeat_y         = "NoRepeat",
-    },
 
-    -- Random image over the solid color
-    -- {
-    --     source = {
-    --         File = images[math.random(#images)],
-    --     },
-    --     opacity = 0.1
-    -- }
-}
+-- from git
+local kanagawa = wezterm.plugin.require "https://github.com/kanagawa-community/wezterm"
 
---colors
--- Load the scheme so individual palette entries can be overridden
-local scheme                     = wezterm.color.get_builtin_schemes()["Gruvbox Material (Gogh)"]
-
--- Bright black (ANSI 8) is what PowerShell's "DarkGray" maps to, which PSReadLine
--- uses for -parameters. The scheme's value is nearly the background color, so lighten it.
-scheme.brights[1]                = "#928374"
-scheme.cursor_bg                 = "#b8bb26"
-
-config.color_schemes             = { ["Gruvbox Material Custom"] = scheme }
-config.color_scheme              = "Gruvbox Material Custom"
+config.color_scheme = "Kanagawa Dragon"
 
 
--- and finally, return the configuration to wezterm
+
 return config
