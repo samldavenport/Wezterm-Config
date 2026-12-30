@@ -43,12 +43,6 @@ end
 config.window_background_opacity = 1.0
 config.colors = {
     background = "#212121",
-    -- Same as Gruvbox Material, except bright black (the first entry): the scheme's
-    -- #3c3836 is unreadable here, and PowerShell uses it for -arg / --arg.
-    brights = {
-        "#a89984", "#ea6962", "#a9b665", "#d8a657",
-        "#7daea3", "#d3869b", "#89b482", "#d4be98",
-    },
 }
 
 
